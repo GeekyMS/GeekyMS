@@ -1,100 +1,114 @@
-# Hi, I'm Raza 👋
+[![Raza Alaqaband — Engineering Journal. An exploded view of a processor with a vermilion die.](./banner.png)](https://razaalaqaband.com)
 
-**Working where machine learning meets the hardware it runs on.**
+Hey, I'm Raza. I'm a CS student at UMass Amherst interested in operating systems, GPU computing, distributed systems and ML infrastructure.
 
-I'm a CS student at the University of Massachusetts Amherst interested in **GPU computing, ML systems, and performance engineering**. I like understanding not only what a workload does, but what happens when it actually meets the machine underneath it.
+I got into AI when making an API call to an LLM was enough to impress me. Then I started wondering what actually happened between sending a request and getting the first token back. That led me to parallel programming, CUDA and eventually implementing a transformer from scratch.
 
-I currently split my time across two roles:
+Somewhere along the way, I also started writing an operating system.
 
-* **Undergraduate Researcher, ML4Ed Lab** — building evaluation pipelines for LLM-generated scientific writing, with a focus on **grounding, citation use, and failure analysis**.
-* **AI/Software Engineering Intern, Commonwealth of Massachusetts (EOTSS)** — building a multimodal search system over ~100K ecological-restoration images on AWS, spanning **VLM tagging, event-driven ingestion, natural-language search, and geospatial metadata enrichment**.
+[Website](https://razaalaqaband.com) · [Engineering notes](https://razaalaqaband.com/notes) · [LinkedIn](https://linkedin.com/in/razaalaqaband) · [X](https://x.com/Razaalq)
 
-**The throughline: I like going one layer down.**
+## Hackathon wins
 
-That has increasingly meant moving from using ML systems to understanding what sits underneath them: **implementing models from first principles, benchmarking memory-access patterns, and studying how the same computation behaves differently across hardware.**
+**[DataVault](https://github.com/P-Bhanu-Sohan/DataVault) · Best Use of Vultr · HackUMass XIII**  
+We built a way to ask questions about sensitive records without sending raw personal information to a language model.
 
-🏆 **Wins:** HackUMass XIII · Hack(H)er413
-🔭 **Currently:** transformers from scratch · CUDA kernels · ML infrastructure
+**[PennyWise](https://github.com/GeekyMS/PennyWise-Hackher413) · Best Beginner Hack · Hack(H)er413**  
+We built a budgeting app for students in Django. Textbooks got their own section.
 
-## Featured Work
+## Experience
 
-### 🧠 [Transformer From Scratch](https://github.com/GeekyMS/PersonalTransformer)
+**Incoming Software Engineering Intern · Dassault Systèmes SOLIDWORKS**  
+January – April 2027
 
-A decoder-only transformer built progressively across **NumPy → C++ → CUDA** to understand what deep-learning frameworks normally hide.
+**AI / Software Engineering Intern · Commonwealth of Massachusetts**  
+Summer 2026
 
-The NumPy implementation includes the full forward pass, a **hand-derived backward pass**, AdamW training, and generation, with every gradient checked against a PyTorch reference. I'm currently rebuilding the model in C++ around a hand-rolled tensor representation, **arena allocator**, and **tape-based autograd system**, validating each operation against the NumPy implementation before moving on.
+I helped build a search platform for approximately 100,000 ecological restoration photos. I worked on the event-driven AWS infrastructure, automated image tagging, authentication, search costs and frontend data fetching.
 
-The eventual goal is to take the same model into CUDA and understand attention from the hardware upward: **memory traffic, arithmetic intensity, tiling, and online softmax**, and why FlashAttention falls naturally out of those constraints.
+During acceptance testing, staff went from spending about twelve minutes finding a photo to under two.
 
-*C++ · Python · NumPy · Autograd · Transformers · CUDA*
+[How we built it](https://razaalaqaband.com/work/commonwealth)
 
-### ⚡ [CUDA & Performance](https://github.com/GeekyMS/CUDA-learning)
+## Research
 
-A from-first-principles exploration of how parallel algorithms interact with the hardware underneath them.
+**ARCH Lab · UMass Amherst**
 
-I started with CPU implementations to establish baselines before moving workloads onto CUDA. In matrix multiplication, changing **memory access and cache blocking** improved throughput from **2.21 → 6.26 GFLOP/s (~2.8×)**. Prefix scan produced the more interesting result: a theoretically parallel Blelloch implementation was substantially slower than sequential execution on CPU because **synchronization and increasingly strided memory accesses** overwhelmed the available parallelism.
+I work on GPU acceleration for encrypted databases. I'm interested in how encryption changes the cost of otherwise familiar database operations, and what that means for the algorithms and hardware we use to execute them.
 
-The project uses those results as a starting point for understanding how the tradeoffs change with GPU execution, including **warps, coalescing, shared memory, reductions, and tiled kernels**.
+**ML4Ed Lab · UMass Amherst**
 
-*C++ · CUDA · Parallel Algorithms · Cache Locality · Performance Benchmarking*
+I work on evaluating LLM-generated scientific writing, particularly citation grounding, factual consistency and how models use the papers they're given.
 
-### 🔐 [DataVault — Winner, HackUMass XIII](https://github.com/P-Bhanu-Sohan/DataVault.git)
+One surprisingly difficult part of this work has been reliably extracting related work sections from academic PDFs. I've been experimenting with that in [Project Scribe](https://github.com/GeekyMS/Project-Scribe).
 
-A privacy-preserving RAG system for natural-language querying over sensitive data.
+## What I'm building
 
-DataVault combines **encrypted storage with retrieval-augmented generation** while minimizing plaintext persistence, allowing users to search private records without treating the underlying database as an unrestricted source of readable data.
+### [MiniOS](https://github.com/GeekyMS/MiniOS) · Rust
 
-*Python · Docker · PostgreSQL · RAG*
+This started as an honors project for my computer systems class. I wanted to implement a few scheduling algorithms and compare how they handled different workloads.
 
-## What I'm Interested In
+I may have gotten a little carried away.
 
-I'm especially interested in systems where understanding the workload **and** the machine underneath it matters:
+The same scheduler now runs inside a bare-metal kernel that boots on AArch64 and x86-64 in QEMU. It has virtual memory, preemptive scheduling, isolated userspace programs, capability-based permissions, a userspace filesystem, a shell and its own UEFI bootloader.
 
-* GPU programming and memory behavior
-* ML systems and infrastructure
-* High-performance C/C++
-* Parallel and distributed systems
-* Model evaluation and reliability
+One of the rules I've set for myself is that every security mechanism needs a test that actively tries to break it.
 
-## Connect
+I document my design decisions, failed experiments and the occasional bug that takes considerably longer to find than to fix.
 
-[LinkedIn](https://linkedin.com/in/razaalaqaband) · [razaalaqaband.com](https://razaalaqaband.com)
+[Architecture](https://github.com/GeekyMS/MiniOS/blob/main/ARCHITECTURE.md) · [Design decisions](https://github.com/GeekyMS/MiniOS/blob/main/DECISIONS.md) · [Experiments](https://github.com/GeekyMS/MiniOS/blob/main/EXPERIMENTS.md) · [Roadmap](https://github.com/GeekyMS/MiniOS/blob/main/PLAN.md)
 
-## 🛠️ Languages & Tools
+### [A transformer from scratch](https://github.com/GeekyMS/PersonalTransformer) · NumPy, C++, CUDA
 
-<p align="left"><em>Systems &amp; Compute</em></p>
-<p align="left">
-<a href="https://isocpp.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40" height="40"/></a>
-<a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C" width="40" height="40"/></a>
-<a href="https://developer.nvidia.com/cuda-zone" target="_blank" rel="noreferrer"><img src="https://img.shields.io/badge/CUDA-76B900?logo=nvidia&logoColor=white" alt="CUDA" height="33"/></a>
-<a href="https://www.python.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="40" height="40"/></a>
-<a href="https://www.linux.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Linux" width="40" height="40"/></a>
-</p>
+I've been implementing the same 4.8M parameter, decoder-only transformer across progressively lower-level environments.
 
-<p align="left"><em>ML &amp; Data</em></p>
-<p align="left">
-<a href="https://numpy.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/numpy/numpy-original.svg" alt="NumPy" width="40" height="40"/></a>
-<a href="https://pandas.pydata.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pandas/pandas-original.svg" alt="pandas" width="40" height="40"/></a>
-<a href="https://scikit-learn.org/" target="_blank" rel="noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="scikit-learn" width="40" height="40"/></a>
-<a href="https://www.postgresql.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="40" height="40"/></a>
-<a href="https://www.mysql.com/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="MySQL" width="40" height="40"/></a>
-</p>
+I started with NumPy, derived the backward passes by hand and checked every gradient against PyTorch. For the C++ implementation, I wrote my own tensor representation, arena allocator and tape-based autograd engine.
 
-<p align="left"><em>Infrastructure &amp; Cloud</em></p>
-<p align="left">
-<a href="https://aws.amazon.com/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS" width="40" height="40"/></a>
-<a href="https://www.docker.com/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="40" height="40"/></a>
-<a href="https://git-scm.com/" target="_blank" rel="noreferrer"><img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="40" height="40"/></a>
-</p>
+Both implementations now train on Tiny Shakespeare.
 
-<p align="left">
-<sub>AWS: Lambda · SQS · API Gateway · Aurora · Bedrock · CDK</sub>
-</p>
+| Implementation | 5,000 training updates |
+|---|---:|
+| NumPy + OpenBLAS (FP64) | 18h 00m |
+| C++ + OpenBLAS (FP32) | 10h 46m |
 
-<p align="left"><em>Web</em></p>
-<p align="left">
-<a href="https://react.dev/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="React" width="40" height="40"/></a>
-<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="40" height="40"/></a>
-<a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="HTML" width="40" height="40"/></a>
-<a href="https://flask.palletsprojects.com/" target="_blank" rel="noreferrer"><img src="https://cdn.simpleicons.org/flask/white" alt="Flask" width="35" height="35"/></a>
-</p>
+That's about seven hours saved. The precision changed too, so I can't give C++ all the credit.
+
+CUDA is next. Eventually, I'd like to understand attention well enough to derive the ideas behind FlashAttention myself.
+
+[Training comparison](https://razaalaqaband.com/notes/numpy-vs-cpp-5000-updates) · [Loss curve](https://github.com/GeekyMS/PersonalTransformer/blob/main/bench/run1/loss_curve.png)
+
+### [CUDA & performance engineering](https://github.com/GeekyMS/CUDA-learning) · C++, CUDA
+
+A collection of experiments in memory locality, parallel algorithms and GPU programming. I usually start with a straightforward CPU implementation, benchmark it, and work through the optimizations individually.
+
+| Experiment | Result |
+|---|---:|
+| CPU matrix multiplication, cache blocking | 2.21 → 6.26 GFLOP/s |
+| Naive CUDA matrix multiplication | 429 GFLOP/s |
+| Separable image convolution | 16.3× speedup |
+| Parallel CPU prefix scan, 100M elements | 3.7× slower |
+
+That last one is probably my favorite. I kept increasing the input size expecting the parallel implementation to eventually win. It didn't.
+
+Turns out creating and joining threads at every level of a reduction tree gets expensive pretty quickly.
+
+[Why my parallel scan was slower](https://razaalaqaband.com/notes/parallel-scan-slower)
+
+## Things I've been writing about
+
+I keep an engineering journal where I write about what I'm learning as I build things.
+
+- [How MiniOS decides what a program is allowed to access](https://razaalaqaband.com/notes/minios-tickets)
+- [Comparing NumPy and C++ over 5,000 training updates](https://razaalaqaband.com/notes/numpy-vs-cpp-5000-updates)
+- [Why my parallel prefix scan was slower](https://razaalaqaband.com/notes/parallel-scan-slower)
+- [Extracting related work from inconsistently formatted PDFs](https://razaalaqaband.com/notes/related-work-extraction)
+
+[More notes →](https://razaalaqaband.com/notes)
+
+## Outside of work
+
+I follow Formula 1, lift, occasionally convince myself I have time for another game of Civilization, and spend an unreasonable amount of time configuring my terminal.
+
+My best 3×3 solve is **11.32 seconds**, using CFOP on a MoYu WeiLong WR M MagLev.
+
+[Think you can beat it?](https://razaalaqaband.com/outside)
