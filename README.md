@@ -6,7 +6,7 @@ I got into AI when making an API call to an LLM was enough to impress me. Then I
 
 Somewhere along the way, I also started writing an operating system.
 
-[Website](https://razaalaqaband.com) · [Engineering notes](https://razaalaqaband.com/notes) · [LinkedIn](https://linkedin.com/in/razaalaqaband) · [X](https://x.com/Razaalq)
+[Website](https://razaalaqaband.com) · [Engineering notes](https://razaalaqaband.com/notes) · [LinkedIn](https://linkedin.com/in/razaalaqaband)
 
 ## Hackathon wins
 
